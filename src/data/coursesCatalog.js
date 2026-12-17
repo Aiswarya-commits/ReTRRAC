@@ -21,7 +21,7 @@ export const coursesCatalog = [
     reviewsCount: 384,
     accreditation: "CPD UK Standards Office Accredited",
     cpdPoints: 60,
-    image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80",
+    image: "/courses/cafs-hero.jpg", // student photo from the CAFS brochure flyer
     cohorts: [
       { id: "c-weekend", date: "Weekend Batches", schedule: "Saturday and Sunday", seatsLeft: 12 }
     ],

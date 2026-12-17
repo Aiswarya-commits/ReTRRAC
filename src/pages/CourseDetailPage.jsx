@@ -112,6 +112,25 @@ export default function CourseDetailPage({ onOpenCopilot }) {
         <div className="absolute -top-32 -left-24 w-[420px] h-[420px] rounded-full bg-brand-300/40 blur-[100px] pointer-events-none" />
         <div className="absolute -bottom-40 right-0 w-[460px] h-[380px] rounded-full bg-accent-300/30 blur-[110px] pointer-events-none" />
 
+        {/* Background photo – same style as the PageBanner used on the other pages */}
+        {course.image && (
+          <img
+            src={course.image}
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 w-full h-full object-cover opacity-[0.18] grayscale-[35%] pointer-events-none"
+          />
+        )}
+        {/* White glow behind the (left-aligned) text keeps it readable */}
+        <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_60%_80%_at_25%_50%,rgba(255,255,255,0.85),rgba(255,255,255,0.45)_60%,transparent_85%)]" />
+        {/* Logo motif: three connected dots */}
+        <svg className="absolute -right-6 -top-6 w-56 h-56 opacity-[0.09] hidden md:block pointer-events-none" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+          <path d="M50 100 L100 100 L135 55 M100 100 L135 145" stroke="#1f6acb" strokeWidth="14" strokeLinecap="round" />
+          <circle cx="45" cy="100" r="30" fill="#1f9ff6" />
+          <circle cx="140" cy="50" r="30" fill="#1f82df" />
+          <circle cx="140" cy="150" r="30" fill="#1f6acb" />
+        </svg>
+
         <div className="w-full max-w-7xl mx-auto px-6 sm:px-10 relative z-10">
           <div className="max-w-3xl space-y-4">
             
