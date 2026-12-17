@@ -595,13 +595,13 @@ export default function CourseDetailPage({ onOpenCopilot }) {
           <div className="mt-20 pt-12 border-t border-slate-200">
             <div className="text-center mb-8 space-y-1">
               <h3 className="text-xl sm:text-2xl font-black text-slate-900">Major Recruiters</h3>
-              <p className="text-xs text-slate-500">Organisations hiring financial crime and compliance professionals</p>
+              <p className="text-xs text-slate-500">Our students are placed at</p>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
               {course.recruiters.map((r) => (
                 <div key={r.name} className="h-24 rounded-2xl bg-white border border-slate-200 flex items-center justify-center p-4 shadow-sm">
                   {r.logo ? (
-                    <img src={r.logo} alt={r.name} title={r.name} className="max-h-14 max-w-full object-contain" />
+                    <img src={r.logo} alt={r.name} title={r.name} loading="lazy" className="max-h-14 max-w-full object-contain" />
                   ) : (
                     <span className="text-sm font-bold text-slate-700 text-center">{r.name}</span>
                   )}

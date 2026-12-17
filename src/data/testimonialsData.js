@@ -60,3 +60,80 @@ export const studentReviews = [
   //   rating: 5
   // }
 ];
+
+// ---------------------------------------------------------------------------
+// Google reviews from the old website (retrrac.org – "Customer experience")
+// ---------------------------------------------------------------------------
+// type: 'student' -> shown on course pages under "Student Testimonials"
+// type: 'team' / 'client' -> kept here for use elsewhere; not shown on course pages
+//
+// The old site only showed the first lines of each review ("Read more").
+// Where a quote ends with "…", paste the full review text from Google to replace it.
+// ---------------------------------------------------------------------------
+export const googleReviewsSummary = { label: "Excellent", rating: 5, count: 30 };
+
+export const googleReviews = [
+  {
+    quote: "I recently completed the AML & KYC course at ReTRRAC Global, and I am extremely impressed with the quality…",
+    name: "Fazeelath Syeda",
+    role: "Google Review",
+    rating: 5,
+    type: "student"
+  },
+  {
+    quote: "I recently completed a course with Retrrac. The curriculum was well-structured and covered…",
+    name: "Arshiya Sulthana",
+    role: "Google Review",
+    rating: 5,
+    type: "student"
+  },
+  {
+    quote: "I recently completed a course with ReTRRAC Global, and it was an exceptional experience. The training was…",
+    name: "Sarang Kulkarni",
+    role: "Google Review",
+    rating: 5,
+    type: "student"
+  },
+  {
+    quote: "I recently completed the AML/KYC course at Retrrac, and I must say it was an outstanding experience…",
+    name: "Dona Ghosal",
+    role: "Google Review",
+    rating: 5,
+    type: "student"
+  },
+  {
+    quote: "Before i get into course i have less knowledge about Aml and kyc process. Once i get into the [CAFS] course…",
+    name: "Jagan Nathan",
+    role: "Google Review – CAFS Student",
+    rating: 5,
+    type: "student"
+  },
+  {
+    quote: "ReTRRAC Global had changed my career. After getting trained from ReTRRAC i got a good opportunity…",
+    name: "Sangeetha Murali",
+    role: "Google Review",
+    rating: 5,
+    type: "student"
+  },
+  {
+    quote: "Very prompt and amazing, really happy with the organisation and learned a lot. Thanks",
+    name: "Shajahane Farid",
+    role: "Google Review",
+    rating: 5,
+    type: "student"
+  },
+  {
+    quote: "I've had an incredible experience working at ReTRRAC. The work culture is supportive and collaborative…",
+    name: "Ashwini Patil",
+    role: "Google Review",
+    rating: 5,
+    type: "team"
+  },
+  {
+    quote: "We are Joyalukkas jewellery retailer with 160 outlets in 11 countries. We have associated with…",
+    name: "Jojan",
+    role: "Google Review – Joyalukkas",
+    rating: 5,
+    type: "client"
+  }
+];

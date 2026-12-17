@@ -34,10 +34,46 @@ export const coursesCatalog = [
       { src: "/logos/cafs-logo.png", alt: "CAFS™ Certified Anti-Financial Crime Specialist" },
       { src: "/logos/cpd-logo.png", alt: "CPD Certified" }
     ],
-    // "Major Recruiters" section. Put each logo in  public/recruiters/  and add a line:
-    //   { name: "Company Name", logo: "/recruiters/company.png" },
-    // The section appears automatically once at least one recruiter is listed.
-    recruiters: [],
+    // "Major Recruiters" section (logos from the CAFS PPT, slide "Our Students are placed").
+    // Logos live in  public/recruiters/ . To add one, copy a line and change it.
+    recruiters: [
+      { name: "HSBC", logo: "/recruiters/hsbc.png" },
+      { name: "ICICI Bank", logo: "/recruiters/icici-bank.png" },
+      { name: "HDFC Bank", logo: "/recruiters/hdfc-bank.png" },
+      { name: "Indian Bank", logo: "/recruiters/indian-bank.png" },
+      { name: "Punjab National Bank", logo: "/recruiters/punjab-national-bank.png" },
+      { name: "Deutsche Bank", logo: "/recruiters/deutsche-bank.png" },
+      { name: "Bank of America", logo: "/recruiters/bank-of-america.png" },
+      { name: "SBI", logo: "/recruiters/sbi.png" },
+      { name: "State Street", logo: "/recruiters/state-street.png" },
+      { name: "J.P. Morgan", logo: "/recruiters/j-p-morgan.png" },
+      { name: "Citi", logo: "/recruiters/citi.png" },
+      { name: "Barclays", logo: "/recruiters/barclays.png" },
+      { name: "Lloyds Banking Group", logo: "/recruiters/lloyds-banking-group.png" },
+      { name: "Santander", logo: "/recruiters/santander.png" },
+      { name: "NatWest", logo: "/recruiters/natwest.png" },
+      { name: "Societe Generale", logo: "/recruiters/societe-generale.png" },
+      { name: "Commerzbank", logo: "/recruiters/commerzbank.png" },
+      { name: "Accenture", logo: "/recruiters/accenture.png" },
+      { name: "TCS", logo: "/recruiters/tcs.png" },
+      { name: "JPMorgan Chase", logo: "/recruiters/jpmorgan-chase.png" },
+      { name: "BBVA", logo: "/recruiters/bbva.png" },
+      { name: "BNP Paribas", logo: "/recruiters/bnp-paribas.png" },
+      { name: "IBM", logo: "/recruiters/ibm.png" },
+      { name: "EY", logo: "/recruiters/ey.png" },
+      { name: "KPMG", logo: "/recruiters/kpmg.png" },
+      { name: "Deloitte", logo: "/recruiters/deloitte.png" },
+      { name: "PwC", logo: "/recruiters/pwc.png" },
+      { name: "Tech Mahindra", logo: "/recruiters/tech-mahindra.png" },
+      { name: "Genpact", logo: "/recruiters/genpact.png" },
+      { name: "Bank of China", logo: "/recruiters/bank-of-china.png" },
+      { name: "Boston Consulting Group", logo: "/recruiters/boston-consulting-group.png" },
+      { name: "KYC Consulting Group", logo: "/recruiters/kyc-consulting-group.png" },
+      { name: "Cognizant", logo: "/recruiters/cognizant.png" },
+      { name: "Goldman Sachs", logo: "/recruiters/goldman-sachs.png" },
+      { name: "Wells Fargo", logo: "/recruiters/wells-fargo.png" },
+      { name: "ICBC", logo: "/recruiters/icbc.png" }
+    ],
     showTestimonials: true,
     overview: `The Certified Anti-Financial Crime Specialist (CAFS™) qualification is the flagship professional accreditation developed by ReTRRAC Academy London. Tailored for compliance officers, MLROs, solicitors, accountants, and banking professionals, this comprehensive 60-hour programme bridges statutory legal knowledge with practical investigative tradecraft.
 
@@ -134,14 +170,13 @@ Crucially, the programme concludes with a mandatory 20-hour Live Forensic Capsto
         ]
       }
     ],
+    // From the CAFS brochure, first page – "Best suited for"
     targetAudience: [
-      { title: "Graduates & Post-Graduates", desc: "Graduates and post-graduates (law, finance, commerce, business, accounting or any discipline) looking to start a career in AML, KYC and financial crime compliance." },
-      { title: "Final-Year University Students", desc: "Outgoing university students who want an industry-recognised CPD qualification and practical project experience before entering the job market." },
-      { title: "Compliance Officers & MLROs", desc: "Senior practitioners responsible for statutory compliance and regulatory reporting." },
-      { title: "Commercial & Private Bankers", desc: "Relationship managers and onboarding specialists at UK and international banking desks." },
-      { title: "Solicitors & Legal Gatekeepers", desc: "Law firm partners, risk directors, and COLP/MLCO officers navigating SRA AML audits." },
-      { title: "Accountants & Auditors", desc: "ICAEW, ACCA, and HMRC-supervised accounting professionals conducting firm-wide reviews." },
-      { title: "FinTech & Crypto Operators", desc: "Risk teams at neo-banks, payment service providers, and FCA-registered cryptoasset firms." }
+      { title: "Graduates / Post Graduates (any discipline)", desc: "Graduates and post-graduates from any discipline – Finance, Accounting & Banking, Business Administration, Cybersecurity & IT and more – looking to build a career in financial crime compliance." },
+      { title: "Freshers out of University / College", desc: "Students and recent graduates who want practical, industry-relevant AML and KYC skills and live project exposure before entering the job market." },
+      { title: "Retail / Commercial Bankers", desc: "Banking professionals looking to specialise in AML, KYC, sanctions and financial crime risk." },
+      { title: "Relationship Managers / Sales Professionals", desc: "Client-facing professionals who want to understand due diligence and financial crime risk and move into compliance roles." },
+      { title: "Individuals Willing to Restart their Career", desc: "Career changers and returners who want an industry-ready certification with interview coaching and resume optimisation." }
     ],
     entryRequirements: [
       "Open to graduates, post-graduates and outgoing (final-year) university students from any discipline.",
@@ -637,10 +672,12 @@ This corporate training gives your partners, MLRO and client-facing staff the pr
       image: "/Ren.jpeg"
     },
     features: [
-      "Practical, sector-specific MLR 2017 training for the whole team",
-      "Guided review of your Firm-Wide Risk Assessment (FWRA)",
-      "CPD certificate for every attendee for your training records",
-      "Delivered live online or in-house at your practice"
+      "Customer Due Diligence",
+      "Account Activity Review",
+      "Tailor-made AML Policy",
+      "Staff Training",
+      "Firm Wide Risk Assessment Template",
+      "CPD certificate for every attendee, delivered live online or in-house"
     ],
     faqs: [
       { q: "Is the price per person?", a: "Yes. The fee is £250 + VAT per person. For larger teams, contact us for a group quote." },
