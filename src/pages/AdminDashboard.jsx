@@ -30,13 +30,15 @@ import {
   Clock,
   Send,
   Eye,
-  Download
+  Download,
+  Star
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useCurrency } from '../context/CurrencyContext';
 import { useBookings } from '../context/BookingContext';
 import { coursesCatalog } from '../data/coursesCatalog';
 import { api } from '../lib/api';
+import AdminTestimonials from '../components/admin/AdminTestimonials';
 
 export default function AdminDashboard() {
   const { currentUser, signOut } = useAuth();
@@ -338,6 +340,17 @@ export default function AdminDashboard() {
             >
               <Sparkles className="w-4 h-4 text-purple-400" />
               <span>AI Copilot Inquiries</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab('testimonials')}
+              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center space-x-2 ${activeTab === 'testimonials'
+                ? 'bg-slate-900 text-white shadow-md'
+                : 'text-slate-600 hover:bg-slate-100'
+                }`}
+            >
+              <Star className="w-4 h-4 text-amber-400" />
+              <span>Testimonials</span>
             </button>
           </div>
 
@@ -767,6 +780,9 @@ export default function AdminDashboard() {
             </div>
           </div>
         )}
+
+        {/* 5. TESTIMONIALS TAB */}
+        {activeTab === 'testimonials' && <AdminTestimonials />}
 
         {/* 4. AI LOGS TAB */}
         {activeTab === 'ai-logs' && (

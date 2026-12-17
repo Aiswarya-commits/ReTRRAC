@@ -14,7 +14,7 @@ import {
 import { siteMeta } from '../../data/siteData';
 
 export default function ContactSection() {
-  const [selectedOffice, setSelectedOffice] = useState('london'); // 'london' | 'pune' | 'uae'
+  const [selectedOffice, setSelectedOffice] = useState('london'); // 'london' | 'chennai' | 'uae'
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
@@ -57,7 +57,7 @@ export default function ContactSection() {
           </h2>
 
           <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
-            Headquartered in the heart of London's financial district with operations in Pune, India, and the UAE, we are dedicated to empowering your business with statutory compliance excellence.
+            Headquartered in the heart of London's financial district with operations in Chennai, India, and the UAE, we are dedicated to empowering your business with statutory compliance excellence.
           </p>
         </div>
 
@@ -87,11 +87,11 @@ export default function ContactSection() {
             </div>
           </div>
 
-          {/* Pune Resource Center */}
+          {/* Chennai Resource Center */}
           <div 
-            onClick={() => setSelectedOffice('pune')}
+            onClick={() => setSelectedOffice('chennai')}
             className={`cursor-pointer p-6 rounded-3xl border transition-all duration-300 relative ${
-              selectedOffice === 'pune'
+              selectedOffice === 'chennai'
                 ? 'bg-white border-purple-400 shadow-xl shadow-purple-500/10 scale-[1.02]'
                 : 'bg-white/80 border-slate-200 hover:border-slate-300'
             }`}
@@ -102,7 +102,7 @@ export default function ContactSection() {
               </span>
               <Globe2 className="w-5 h-5 text-purple-600" />
             </div>
-            <h4 className="text-lg font-bold text-slate-900">Pune, India</h4>
+            <h4 className="text-lg font-bold text-slate-900">Chennai, India</h4>
             <p className="text-xs text-slate-500 mt-1">{siteMeta.resourceCenter.address}</p>
             <div className="mt-4 pt-3 border-t border-slate-100 space-y-1 text-xs text-slate-600">
               <p><strong>Tel:</strong> (+91) 7709991797</p>

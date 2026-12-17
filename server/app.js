@@ -5,6 +5,7 @@ import paypalRoutes from './routes/paypal.js';
 import cashfreeRoutes from './routes/cashfree.js';
 import bookingRoutes from './routes/bookings.js';
 import miscRoutes from './routes/misc.js';
+import testimonialRoutes from './routes/testimonials.js';
 
 const app = express();
 app.set('trust proxy', 1);
@@ -29,6 +30,7 @@ app.use(
 app.use('/api/paypal', paypalRoutes);
 app.use('/api/cashfree', cashfreeRoutes);
 app.use('/api/bookings', bookingRoutes);
+app.use('/api/testimonials', testimonialRoutes);
 app.use('/api', miscRoutes);
 
 app.use('/api', (req, res) => res.status(404).json({ success: false, error: 'Not found' }));

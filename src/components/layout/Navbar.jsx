@@ -254,17 +254,31 @@ export default function Navbar({ onOpenRiskScanner, onOpenCopilot }) {
 
 
 
-                    <Link
-                      to="/retrrac-academy/courses/firmwide-risk-assessment"
-                      onClick={() => setAcademyDropdown(false)}
-                      className="block p-2.5 rounded-xl hover:bg-slate-50 border border-transparent hover:border-slate-200 transition-all"
-                    >
+                    {/* Corporate AML training – MLR 2017 & FWRA review */}
+                    <div className="p-2.5 rounded-xl border border-transparent">
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold text-slate-900">Firm-Wide Risk Assessment (FWRA)</span>
-                        <span className="text-[10px] text-brand-700 font-bold bg-brand-50 px-2 py-0.5 rounded-full">20h Gatekeeper</span>
+                        <span className="text-xs font-bold text-slate-900">Corporate AML Training</span>
+                        <span className="text-[10px] text-brand-700 font-bold bg-brand-50 px-2 py-0.5 rounded-full">£250 + VAT</span>
                       </div>
-                      <p className="text-[11px] text-slate-500 mt-0.5">UK MLR 2017 Regulation 18/19 Audit Compliance</p>
-                    </Link>
+                      <p className="text-[11px] text-slate-500 mt-0.5">MLR 2017 compliance & FWRA review</p>
+                      <div className="grid grid-cols-2 gap-1 mt-2">
+                        {[
+                          ['accountants-aml-training', 'Accountants'],
+                          ['law-firms-aml-training', "Solicitors / Law Firms"],
+                          ['hvd-aml-training', 'High Value Dealers'],
+                          ['estate-agency-aml-training', 'Estate Agencies']
+                        ].map(([id, label]) => (
+                          <Link
+                            key={id}
+                            to={`/retrrac-academy/courses/${id}`}
+                            onClick={() => setAcademyDropdown(false)}
+                            className="text-[11px] font-semibold text-slate-700 hover:text-brand-700 hover:bg-slate-50 rounded-lg px-2 py-1.5 border border-slate-100"
+                          >
+                            {label}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
 
                     <div className="pt-2 border-t border-slate-100 flex justify-between items-center px-1">
                       <Link

@@ -8,7 +8,8 @@ export const COURSES = {
     priceGBP: 1250,
     priceINR: 125000,
     cpdPoints: 60,
-    cohorts: ['July 01, 2026', 'July 15, 2026', 'August 01, 2026']
+    // Old cohort names stay valid so earlier bookings still match.
+    cohorts: ['Weekend Batches', 'July 01, 2026', 'July 15, 2026', 'August 01, 2026']
   },
   'blackthrone-aml': {
     code: 'BT-SIM',
@@ -41,6 +42,39 @@ export const COURSES = {
     priceINR: 75000,
     cpdPoints: 20,
     cohorts: ['August 10, 2026', 'September 05, 2026']
+  },
+  // Corporate training – £250 + VAT per person (price below is before VAT)
+  'accountants-aml-training': {
+    code: 'AML-ACC',
+    title: 'Corporate AML Training for Accountants & Bookkeepers',
+    priceGBP: 250,
+    priceINR: 25000,
+    cpdPoints: 6,
+    cohorts: ['Flexible Dates']
+  },
+  'law-firms-aml-training': {
+    code: 'AML-LAW',
+    title: 'Corporate AML Training for Solicitors & Law Firms',
+    priceGBP: 250,
+    priceINR: 25000,
+    cpdPoints: 6,
+    cohorts: ['Flexible Dates']
+  },
+  'hvd-aml-training': {
+    code: 'AML-HVD',
+    title: 'Corporate AML Training for High Value Dealers (HVDs)',
+    priceGBP: 250,
+    priceINR: 25000,
+    cpdPoints: 6,
+    cohorts: ['Flexible Dates']
+  },
+  'estate-agency-aml-training': {
+    code: 'AML-EA',
+    title: 'Corporate AML Training for Estate & Letting Agencies',
+    priceGBP: 250,
+    priceINR: 25000,
+    cpdPoints: 6,
+    cohorts: ['Flexible Dates']
   }
 };
 

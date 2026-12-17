@@ -23,10 +23,22 @@ export const coursesCatalog = [
     cpdPoints: 60,
     image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80",
     cohorts: [
-      { id: "c1", date: "July 01, 2026", schedule: "Weekend Live Batch (Saturdays & Sundays 10:00 - 14:00 BST)", seatsLeft: 6 },
-      { id: "c2", date: "July 15, 2026", schedule: "Weekday Evening Batch (Tue & Thu 18:30 - 21:00 BST)", seatsLeft: 9 },
-      { id: "c3", date: "August 01, 2026", schedule: "Global Fast-Track Executive Batch", seatsLeft: 12 }
+      { id: "c-weekend", date: "Weekend Batches", schedule: "Saturday and Sunday", seatsLeft: 12 }
     ],
+    // Files live in the  public/  folder. Put the new PDFs there with exactly these names.
+    brochure: "/brochures/CAFS-Brochure.pdf",
+    enrolmentForm: "/brochures/CAFS-Enrolment-Form.pdf",
+    // Shown in the page header. Put the logo images in  public/logos/  with these names.
+    // If a file is missing it is simply not shown.
+    logos: [
+      { src: "/logos/cafs-logo.png", alt: "CAFS™ Certified Anti-Financial Crime Specialist" },
+      { src: "/logos/cpd-logo.png", alt: "CPD Certified" }
+    ],
+    // "Major Recruiters" section. Put each logo in  public/recruiters/  and add a line:
+    //   { name: "Company Name", logo: "/recruiters/company.png" },
+    // The section appears automatically once at least one recruiter is listed.
+    recruiters: [],
+    showTestimonials: true,
     overview: `The Certified Anti-Financial Crime Specialist (CAFS™) qualification is the flagship professional accreditation developed by ReTRRAC Academy London. Tailored for compliance officers, MLROs, solicitors, accountants, and banking professionals, this comprehensive 60-hour programme bridges statutory legal knowledge with practical investigative tradecraft.
 
 Supervised under UK Money Laundering Regulations 2017 (MLR 2017), the Proceeds of Crime Act 2002 (POCA), and international FATF standards, candidates master Customer Due Diligence (CDD), Enhanced Due Diligence (EDD), PEP risk management, UK OFSI and US OFAC sanctions compliance, and live SAR filings with the UK National Crime Agency (NCA).
@@ -123,6 +135,8 @@ Crucially, the programme concludes with a mandatory 20-hour Live Forensic Capsto
       }
     ],
     targetAudience: [
+      { title: "Graduates & Post-Graduates", desc: "Graduates and post-graduates (law, finance, commerce, business, accounting or any discipline) looking to start a career in AML, KYC and financial crime compliance." },
+      { title: "Final-Year University Students", desc: "Outgoing university students who want an industry-recognised CPD qualification and practical project experience before entering the job market." },
       { title: "Compliance Officers & MLROs", desc: "Senior practitioners responsible for statutory compliance and regulatory reporting." },
       { title: "Commercial & Private Bankers", desc: "Relationship managers and onboarding specialists at UK and international banking desks." },
       { title: "Solicitors & Legal Gatekeepers", desc: "Law firm partners, risk directors, and COLP/MLCO officers navigating SRA AML audits." },
@@ -130,11 +144,50 @@ Crucially, the programme concludes with a mandatory 20-hour Live Forensic Capsto
       { title: "FinTech & Crypto Operators", desc: "Risk teams at neo-banks, payment service providers, and FCA-registered cryptoasset firms." }
     ],
     entryRequirements: [
-      "Minimum 1 year of professional experience in financial services, law, accounting, or compliance (or relevant academic degree in law/finance).",
+      "Open to graduates, post-graduates and outgoing (final-year) university students from any discipline.",
+      "Also open to working professionals in financial services, law, accounting, or compliance – no prior AML experience required.",
       "Proficiency in written and spoken English (all live lectures, documentation, and assessments are conducted in English).",
       "Access to a computer with high-speed internet to access the ReTRRAC UK Virtual Classroom and CLM Sandbox."
     ],
     assessmentMethod: "Continuous module assessments (40%) + Final 20-Hour Forensic Capstone Project & Oral Defence (60%). Passing grade of 70% required to confer the CPD UK Accredited CAFS™ Credential.",
+    // Lead Faculty tab. Leave image empty ('') to show the person's initials.
+    faculty: [
+      {
+        name: "Renjith Kalappurackal (Ren)",
+        role: "Chief Executive & Dean of ReTRRAC Academy",
+        credentials: "MBA, 20+ Years Global Financial Services Leadership",
+        bio: "Ren held senior leadership roles at Deutsche Bank, HSBC, Santander, Bank of America Merrill Lynch, and State Bank of India in the UK and abroad. He has guided hundreds of compliance officers through complex regulatory transformations.",
+        image: "/Ren.jpeg"
+      },
+      {
+        name: "Sarita",
+        role: "Faculty – CAFS™ Programme",
+        credentials: "",
+        bio: "Profile to be added.",
+        image: ""
+      },
+      {
+        name: "Sarah Adenaike",
+        role: "Non-Executive Director & Regulatory Consultant",
+        credentials: "LLB (Hons), LLM (Distinction), ICA Certified",
+        bio: "An ICA-certified professional with expertise across financial services, legal and regulatory domains. Sarah specialises in regulatory compliance management, financial crime, AML leadership and financial crime assurance.",
+        image: "/sara.jpg"
+      },
+      {
+        name: "Arun",
+        role: "Sanctions & Screening Specialist",
+        credentials: "",
+        bio: "Supports clients with sanctions screening calibration, alert discounting and regulatory expectations across the UK, MENA and GCC.",
+        image: "/Arun.jpg"
+      },
+      {
+        name: "Ahmed Mamoon",
+        role: "Senior Compliance and Regulatory Manager",
+        credentials: "FCA / PRA Standards, Fintech Neo-Bank Senior Manager",
+        bio: "A seasoned compliance and risk management professional with extensive experience in regulatory compliance, anti-money laundering (AML) and financial reporting, overseeing compliance operations and FCA / PRA regulatory reporting at a London neo-bank.",
+        image: "/mamoon.webp"
+      }
+    ],
     leadInstructor: {
       name: "Renjith Kalappurackal (Ren)",
       role: "Dean of ReTRRAC Academy & Former Fortune 500 Banking Leader",
@@ -527,13 +580,266 @@ This 20-hour masterclass guides partners, compliance officers, and MLROs step-by
         a: "No, all exercises use simulated blockchain explorers provided securely within our virtual classroom."
       }
     ]
+  },
+  // ─────────────────────────────────────────────────────────────
+  // CORPORATE TRAINING – MLR 2017 compliance & FWRA review (£250 + VAT per person)
+  // ─────────────────────────────────────────────────────────────
+  {
+    id: "accountants-aml-training",
+    slug: "accountants-mlr-2017-training",
+    code: "AML-ACC",
+    title: "Corporate AML Training for Accountants & Bookkeepers",
+    tagline: "Stay compliant with MLR 2017 – practical AML training and Firm-Wide Risk Assessment (FWRA) review for accountancy practices.",
+    badge: "Corporate Training",
+    category: "Corporate Training",
+    level: "All Staff, Partners & MLROs",
+    duration: "1 Day (6 Hours)",
+    breakdown: "Live interactive training + FWRA review workshop",
+    studyMode: "Live Online or In-House at Your Firm",
+    priceGBP: 250,
+    priceINR: 25000,
+    priceNote: "+ VAT per person",
+    accreditation: "CPD Certified",
+    cpdPoints: 6,
+    image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=80",
+    cohorts: [
+      { id: "acc-flex", date: "Flexible Dates", schedule: "Live Online or In-House", seatsLeft: 20 }
+    ],
+    overview: `Accountants, bookkeepers and tax advisers are regulated gatekeepers under the UK Money Laundering Regulations 2017 (MLR 2017). Supervisors such as ICAEW, ACCA, AAT and HMRC expect every practice to train its staff, maintain a written Firm-Wide Risk Assessment (FWRA) and apply risk-based Customer Due Diligence on every client.
+
+This corporate training gives your partners, MLRO and client-facing staff the practical knowledge to meet those obligations – and walks through the FWRA review process step by step so your risk assessment, policies, controls and procedures stand up to a supervisory visit.`,
+    learningOutcomes: [
+      "Understand the MLR 2017 obligations that apply to accountancy service providers and what your supervisor expects to see.",
+      "Review and update your Firm-Wide Risk Assessment (Regulation 18) across clients, services, geographies, transactions and delivery channels.",
+      "Apply Customer Due Diligence, Enhanced Due Diligence and PEP checks proportionately to your client base.",
+      "Recognise accountancy-sector red flags, including misuse of company formation, payroll and client money services.",
+      "Make internal reports to your MLRO and understand SARs, DAML requests and tipping-off.",
+      "Keep the policies, controls, procedures and training records required under Regulations 19 and 24."
+    ],
+    modules: [
+      { num: 1, title: "Module 1: MLR 2017 & Supervisory Expectations for Accountants", duration: "1.5 Hours", description: "The legal framework for accountancy service providers and what ICAEW, ACCA, AAT and HMRC look for.", topics: ["MLR 2017, POCA 2002 and the Terrorism Act 2000", "Role of the MLRO and senior management responsibility", "Supervisory inspections and recent enforcement themes"] },
+      { num: 2, title: "Module 2: Firm-Wide Risk Assessment (FWRA) Review Process", duration: "1.5 Hours", description: "Step-by-step review of your practice's FWRA under Regulation 18.", topics: ["Client, service, geographic, transaction and delivery channel risk", "Inherent vs residual risk scoring", "Documenting, approving and refreshing the FWRA"] },
+      { num: 3, title: "Module 3: Client Due Diligence & Red Flags", duration: "1.5 Hours", description: "Practical CDD, EDD and ongoing monitoring for accountancy clients.", topics: ["Identification, verification and beneficial ownership", "PEPs, high-risk third countries and EDD", "Accountancy-sector money laundering red flags"] },
+      { num: 4, title: "Module 4: Reporting, PCPs & Training Records", duration: "1.5 Hours", description: "Turning your risk assessment into day-to-day controls.", topics: ["Internal reports, SARs and DAML requests", "Tipping-off and record keeping", "Policies, controls, procedures and staff training logs"] }
+    ],
+    targetAudience: [
+      { title: "Accountancy Practices", desc: "Partners, directors and staff at firms supervised by ICAEW, ACCA, AAT, CIMA or HMRC." },
+      { title: "Bookkeepers & Tax Advisers", desc: "Sole practitioners and small firms providing bookkeeping, payroll or tax services." },
+      { title: "MLROs & Compliance Leads", desc: "Nominated officers responsible for the firm's AML framework and FWRA." }
+    ],
+    entryRequirements: ["No prior AML knowledge required – suitable for all staff at accountancy and bookkeeping practices."],
+    assessmentMethod: "End-of-course knowledge check. Attendees receive a CPD certificate of completion for the firm's AML training records.",
+    leadInstructor: {
+      name: "Renjith Kalappurackal (Ren)",
+      role: "Chief Executive & FWRA / PWRA Specialist",
+      credentials: "MBA, 20+ Years Global Leadership",
+      bio: "Ren has helped accountancy practices across the UK prepare their Firm-Wide Risk Assessments, policies and staff training for ICAEW, ACCA and HMRC supervisory reviews.",
+      image: "/Ren.jpeg"
+    },
+    features: [
+      "Practical, sector-specific MLR 2017 training for the whole team",
+      "Guided review of your Firm-Wide Risk Assessment (FWRA)",
+      "CPD certificate for every attendee for your training records",
+      "Delivered live online or in-house at your practice"
+    ],
+    faqs: [
+      { q: "Is the price per person?", a: "Yes. The fee is £250 + VAT per person. For larger teams, contact us for a group quote." },
+      { q: "Can you deliver the training at our office?", a: "Yes. We can deliver the training live online or in-house at your practice on a date that suits you." }
+    ]
+  },
+  {
+    id: "law-firms-aml-training",
+    slug: "law-firms-mlr-2017-training",
+    code: "AML-LAW",
+    title: "Corporate AML Training for Solicitors & Law Firms",
+    tagline: "MLR 2017 compliance and Firm-Wide Risk Assessment (FWRA) review for solicitors, conveyancers and legal practices.",
+    badge: "Corporate Training",
+    category: "Corporate Training",
+    level: "All Fee-Earners, COLPs & MLROs",
+    duration: "1 Day (6 Hours)",
+    breakdown: "Live interactive training + FWRA review workshop",
+    studyMode: "Live Online or In-House at Your Firm",
+    priceGBP: 250,
+    priceINR: 25000,
+    priceNote: "+ VAT per person",
+    accreditation: "CPD Certified",
+    cpdPoints: 6,
+    image: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1200&q=80",
+    cohorts: [
+      { id: "law-flex", date: "Flexible Dates", schedule: "Live Online or In-House", seatsLeft: 20 }
+    ],
+    overview: `Law firms providing conveyancing, trust, company and transactional work are within the scope of the UK Money Laundering Regulations 2017. The SRA expects every in-scope firm to hold an up-to-date Firm-Wide Risk Assessment, to apply risk-based client and matter due diligence, and to train every relevant member of staff.
+
+This corporate training covers the MLR 2017 obligations for solicitors' and law firms, source of funds and source of wealth checks, and the full FWRA review process, so your firm is ready for SRA AML inspections.`,
+    learningOutcomes: [
+      "Understand the MLR 2017 and SRA requirements that apply to in-scope legal services.",
+      "Review and update your Firm-Wide Risk Assessment (Regulation 18) and matter risk assessments.",
+      "Carry out client due diligence, source of funds and source of wealth checks – especially in conveyancing.",
+      "Recognise legal-sector red flags such as misuse of client accounts, sham litigation and complex trust structures.",
+      "Understand the roles of the MLCO and MLRO, internal reporting, SARs, DAML and tipping-off."
+    ],
+    modules: [
+      { num: 1, title: "Module 1: MLR 2017 & SRA Expectations", duration: "1.5 Hours", description: "Which legal services are in scope and what the SRA expects from in-scope firms.", topics: ["MLR 2017, POCA 2002 and LSAG guidance", "MLCO and MLRO responsibilities", "SRA AML inspection findings and enforcement"] },
+      { num: 2, title: "Module 2: Firm-Wide Risk Assessment (FWRA) Review Process", duration: "1.5 Hours", description: "Reviewing your FWRA and linking it to matter-level risk assessments.", topics: ["Client, service, geographic, transaction and delivery channel risk", "Matter risk assessments", "Documenting, approving and refreshing the FWRA"] },
+      { num: 3, title: "Module 3: Client & Matter Due Diligence", duration: "1.5 Hours", description: "Practical CDD and EDD for legal transactions.", topics: ["Source of funds and source of wealth in conveyancing", "Beneficial ownership of companies and trusts", "PEPs, high-risk third countries and EDD"] },
+      { num: 4, title: "Module 4: Red Flags, Reporting & Controls", duration: "1.5 Hours", description: "From suspicion to report, and the controls that support it.", topics: ["Legal-sector red flags and client account misuse", "Internal reports, SARs, DAML and tipping-off", "Policies, controls, procedures and training records"] }
+    ],
+    targetAudience: [
+      { title: "Solicitors & Fee-Earners", desc: "Lawyers and paralegals working on conveyancing, corporate, trust and private client matters." },
+      { title: "COLPs, MLCOs & MLROs", desc: "Compliance leads responsible for the firm's AML framework and SRA reporting." },
+      { title: "Practice Managers", desc: "Managers who oversee onboarding, client accounts and staff training." }
+    ],
+    entryRequirements: ["No prior AML knowledge required – suitable for all staff at in-scope legal practices."],
+    assessmentMethod: "End-of-course knowledge check. Attendees receive a CPD certificate of completion for the firm's AML training records.",
+    leadInstructor: {
+      name: "Renjith Kalappurackal (Ren)",
+      role: "Chief Executive & FWRA / PWRA Specialist",
+      credentials: "MBA, 20+ Years Global Leadership",
+      bio: "Ren has assisted London law firms in preparing Firm-Wide Risk Assessments, policies and staff training ahead of SRA AML reviews.",
+      image: "/Ren.jpeg"
+    },
+    features: [
+      "Practical MLR 2017 training tailored to legal services",
+      "Guided review of your Firm-Wide Risk Assessment (FWRA)",
+      "CPD certificate for every attendee for your training records",
+      "Delivered live online or in-house at your firm"
+    ],
+    faqs: [
+      { q: "Is the price per person?", a: "Yes. The fee is £250 + VAT per person. For larger teams, contact us for a group quote." },
+      { q: "Does this cover SRA AML inspection preparation?", a: "Yes. The FWRA review and controls modules are built around what the SRA looks at during AML inspections." }
+    ]
+  },
+  {
+    id: "hvd-aml-training",
+    slug: "high-value-dealers-mlr-2017-training",
+    code: "AML-HVD",
+    title: "Corporate AML Training for High Value Dealers (HVDs)",
+    tagline: "MLR 2017 compliance and Firm-Wide Risk Assessment (FWRA) review for businesses accepting high-value cash payments.",
+    badge: "Corporate Training",
+    category: "Corporate Training",
+    level: "Owners, Managers & Sales Staff",
+    duration: "1 Day (6 Hours)",
+    breakdown: "Live interactive training + FWRA review workshop",
+    studyMode: "Live Online or In-House at Your Business",
+    priceGBP: 250,
+    priceINR: 25000,
+    priceNote: "+ VAT per person",
+    accreditation: "CPD Certified",
+    cpdPoints: 6,
+    image: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1200&q=80",
+    cohorts: [
+      { id: "hvd-flex", date: "Flexible Dates", schedule: "Live Online or In-House", seatsLeft: 20 }
+    ],
+    overview: `Any business that accepts or makes cash payments of €10,000 or more (in a single transaction or a series of linked transactions) for goods is a High Value Dealer under the UK Money Laundering Regulations 2017 and must be registered with and supervised by HMRC.
+
+This corporate training explains your obligations as an HVD, how to spot linked transactions and suspicious cash activity, and how to review your Firm-Wide Risk Assessment so your policies and staff training meet HMRC's expectations.`,
+    learningOutcomes: [
+      "Understand when a business is a High Value Dealer and the HMRC registration and fit-and-proper requirements.",
+      "Review and update your Firm-Wide Risk Assessment (Regulation 18) for cash-based sales.",
+      "Identify linked transactions and apply Customer Due Diligence when the cash threshold is met.",
+      "Recognise HVD red flags such as structured cash payments, third-party payers and unusual buying patterns.",
+      "Make internal reports, submit SARs and avoid tipping-off."
+    ],
+    modules: [
+      { num: 1, title: "Module 1: HVDs under MLR 2017 & HMRC Supervision", duration: "1.5 Hours", description: "Who is an HVD, registration with HMRC and the responsibilities of senior managers.", topics: ["The €10,000 cash threshold and linked transactions", "HMRC registration and fit-and-proper tests", "Nominated officer responsibilities and HMRC penalties"] },
+      { num: 2, title: "Module 2: Firm-Wide Risk Assessment (FWRA) Review Process", duration: "1.5 Hours", description: "Reviewing your FWRA for products, customers, payment methods and locations.", topics: ["Customer, product, geographic and delivery channel risk", "Cash-handling risk and controls", "Documenting, approving and refreshing the FWRA"] },
+      { num: 3, title: "Module 3: Customer Due Diligence for Cash Sales", duration: "1.5 Hours", description: "Practical CDD and EDD at the point of sale.", topics: ["Identification and verification of buyers", "Third-party payers and beneficial owners", "PEPs, sanctions and high-risk countries"] },
+      { num: 4, title: "Module 4: Red Flags, Reporting & Controls", duration: "1.5 Hours", description: "Spotting suspicious activity and documenting what you did.", topics: ["HVD money laundering red flags", "Internal reports, SARs and tipping-off", "Policies, record keeping and staff training logs"] }
+    ],
+    targetAudience: [
+      { title: "Jewellers & Luxury Goods Dealers", desc: "Businesses selling jewellery, watches, precious metals and luxury items." },
+      { title: "Motor & Machinery Dealers", desc: "Car, boat, plant and machinery dealers that accept large cash payments." },
+      { title: "Owners & Nominated Officers", desc: "Owners, managers and nominated officers of HMRC-registered High Value Dealers." }
+    ],
+    entryRequirements: ["No prior AML knowledge required – suitable for all staff who handle sales or payments."],
+    assessmentMethod: "End-of-course knowledge check. Attendees receive a CPD certificate of completion for the business's AML training records.",
+    leadInstructor: {
+      name: "Renjith Kalappurackal (Ren)",
+      role: "Chief Executive & FWRA / PWRA Specialist",
+      credentials: "MBA, 20+ Years Global Leadership",
+      bio: "Ren helps HMRC-supervised businesses prepare Firm-Wide Risk Assessments, AML policies and staff training.",
+      image: "/Ren.jpeg"
+    },
+    features: [
+      "Practical MLR 2017 training for High Value Dealers",
+      "Guided review of your Firm-Wide Risk Assessment (FWRA)",
+      "CPD certificate for every attendee for your training records",
+      "Delivered live online or in-house at your business"
+    ],
+    faqs: [
+      { q: "Is the price per person?", a: "Yes. The fee is £250 + VAT per person. For larger teams, contact us for a group quote." },
+      { q: "We rarely accept large cash payments – do we still need training?", a: "If you are registered with HMRC as a High Value Dealer, your staff must be trained in AML. We can also help you decide whether you need to be registered." }
+    ]
+  },
+  {
+    id: "estate-agency-aml-training",
+    slug: "estate-agencies-mlr-2017-training",
+    code: "AML-EA",
+    title: "Corporate AML Training for Estate & Letting Agencies",
+    tagline: "MLR 2017 compliance and Firm-Wide Risk Assessment (FWRA) review for estate agency and letting agency businesses.",
+    badge: "Corporate Training",
+    category: "Corporate Training",
+    level: "Agents, Negotiators, Branch Managers & MLROs",
+    duration: "1 Day (6 Hours)",
+    breakdown: "Live interactive training + FWRA review workshop",
+    studyMode: "Live Online or In-House at Your Agency",
+    priceGBP: 250,
+    priceINR: 25000,
+    priceNote: "+ VAT per person",
+    accreditation: "CPD Certified",
+    cpdPoints: 6,
+    image: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1200&q=80",
+    cohorts: [
+      { id: "ea-flex", date: "Flexible Dates", schedule: "Live Online or In-House", seatsLeft: 20 }
+    ],
+    overview: `Estate agency businesses, and letting agency businesses handling monthly rents of €10,000 or more, are supervised by HMRC under the UK Money Laundering Regulations 2017. Agents must carry out due diligence on both the buyer and the seller, maintain a Firm-Wide Risk Assessment and train their staff.
+
+This corporate training gives your negotiators, branch managers and MLRO a practical understanding of property-sector money laundering risk and takes you through the FWRA review process so your agency is ready for HMRC supervision.`,
+    learningOutcomes: [
+      "Understand the MLR 2017 obligations for estate agency and letting agency businesses under HMRC supervision.",
+      "Review and update your Firm-Wide Risk Assessment (Regulation 18) for your property portfolio and client base.",
+      "Apply Customer Due Diligence to both buyers and sellers, including source of funds checks.",
+      "Recognise property-sector red flags such as overseas buyers through complex structures, rapid resales and cash purchases.",
+      "Make internal reports, submit SARs and avoid tipping-off."
+    ],
+    modules: [
+      { num: 1, title: "Module 1: MLR 2017 & HMRC Supervision of Agents", duration: "1.5 Hours", description: "The obligations that apply to estate and letting agency businesses.", topics: ["Estate agency and letting agency business definitions", "HMRC registration, fit-and-proper tests and penalties", "Nominated officer and senior manager responsibilities"] },
+      { num: 2, title: "Module 2: Firm-Wide Risk Assessment (FWRA) Review Process", duration: "1.5 Hours", description: "Reviewing your FWRA for properties, clients, locations and transaction types.", topics: ["Customer, property, geographic and delivery channel risk", "Inherent vs residual risk scoring", "Documenting, approving and refreshing the FWRA"] },
+      { num: 3, title: "Module 3: Due Diligence on Buyers, Sellers & Tenants", duration: "1.5 Hours", description: "Practical CDD and EDD across the property transaction.", topics: ["Identification and verification of both parties", "Source of funds and beneficial ownership of corporate buyers", "PEPs, sanctions and high-risk countries"] },
+      { num: 4, title: "Module 4: Red Flags, Reporting & Controls", duration: "1.5 Hours", description: "Spotting suspicious property transactions and documenting your response.", topics: ["Property-sector money laundering red flags", "Internal reports, SARs and tipping-off", "Policies, record keeping and staff training logs"] }
+    ],
+    targetAudience: [
+      { title: "Estate Agents & Negotiators", desc: "Sales staff handling property instructions, offers and buyer onboarding." },
+      { title: "Letting Agents", desc: "Letting agencies handling high-value lettings within the scope of MLR 2017." },
+      { title: "Branch Managers & MLROs", desc: "Managers and nominated officers responsible for the agency's AML framework." }
+    ],
+    entryRequirements: ["No prior AML knowledge required – suitable for all staff at estate and letting agencies."],
+    assessmentMethod: "End-of-course knowledge check. Attendees receive a CPD certificate of completion for the agency's AML training records.",
+    leadInstructor: {
+      name: "Renjith Kalappurackal (Ren)",
+      role: "Chief Executive & FWRA / PWRA Specialist",
+      credentials: "MBA, 20+ Years Global Leadership",
+      bio: "Ren helps estate and letting agencies prepare Firm-Wide Risk Assessments, AML policies and staff training for HMRC supervision.",
+      image: "/Ren.jpeg"
+    },
+    features: [
+      "Practical MLR 2017 training for estate and letting agencies",
+      "Guided review of your Firm-Wide Risk Assessment (FWRA)",
+      "CPD certificate for every attendee for your training records",
+      "Delivered live online or in-house at your agency"
+    ],
+    faqs: [
+      { q: "Is the price per person?", a: "Yes. The fee is £250 + VAT per person. For larger teams, contact us for a group quote." },
+      { q: "Do we need to check both the buyer and the seller?", a: "Yes. Under MLR 2017 an estate agency business must apply customer due diligence to both parties to a property transaction. The training covers how to do this in practice." }
+    ]
   }
+
 ];
 
 // Courses removed from the website listings (Academy page, menu, "related courses").
 // Their details are kept so old links and past bookings still work.
 // To show one again, just delete its id from this list.
-export const hiddenCourseIds = ['blackthrone-aml', 'clm-regtech', 'crypto-fintech-aml'];
+export const hiddenCourseIds = ['blackthrone-aml', 'clm-regtech', 'crypto-fintech-aml', 'firmwide-risk-assessment'];
 
 export const listedCourses = coursesCatalog.filter((c) => !hiddenCourseIds.includes(c.id));
 

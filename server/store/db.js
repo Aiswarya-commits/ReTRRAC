@@ -168,6 +168,42 @@ export const db = {
     saveLocal();
   },
 
+  // ── Student testimonials (submitted from course pages, approved by admin) ──
+  async allTestimonials() {
+    await connect();
+    if (redis) {
+      const all = (await redis.hvals('testimonials')) || [];
+      return all.filter(Boolean).sort(newestFirst);
+    }
+    return [...(loadLocal().testimonials || [])].sort(newestFirst);
+  },
+
+  async saveTestimonial(t) {
+    await connect();
+    if (redis) {
+      await redis.hset('testimonials', { [t.id]: t });
+      return t;
+    }
+    const s = loadLocal();
+    s.testimonials = s.testimonials || [];
+    const i = s.testimonials.findIndex((x) => x.id === t.id);
+    if (i >= 0) s.testimonials[i] = t;
+    else s.testimonials.unshift(t);
+    saveLocal();
+    return t;
+  },
+
+  async deleteTestimonial(id) {
+    await connect();
+    if (redis) {
+      await redis.hdel('testimonials', id);
+      return;
+    }
+    const s = loadLocal();
+    s.testimonials = (s.testimonials || []).filter((x) => x.id !== id);
+    saveLocal();
+  },
+
   async acquireLock(name, seconds = 60) {
     await connect();
     if (redis) return (await redis.set(`lock:${name}`, '1', { nx: true, ex: seconds })) === 'OK';

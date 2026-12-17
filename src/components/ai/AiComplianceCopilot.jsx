@@ -68,7 +68,7 @@ export default function AiComplianceCopilot({ isOpen, onClose }) {
           if (lower.includes("price") || lower.includes("cost") || lower.includes("fee") || lower.includes("paypal")) {
             matchedResponse = "Tuition for our flagship **CAFS™ (Certified Anti-Financial Crime Specialist)** programme is £1,250 GBP (or ₹1,25,000 INR), payable securely via PayPal. This includes 40 hours of lecture instruction, 20 hours of hands-on LIVE client project simulation, mock interviews, and CPD UK certification.\n\nBlackthrone™ Simulation War Rooms are £850 GBP / ₹85,000 INR.";
           } else if (lower.includes("contact") || lower.includes("phone") || lower.includes("office")) {
-            matchedResponse = "You can contact ReTRRAC Global at:\n• **London Global HQ**: 60 Cannon Street, London EC4N 6NP (Tel: +44 7552 237 997)\n• **Pune Resource Center**: Pune, India (Tel: +91 7709991797)\n• **Email**: ren@retrrac.org / info@retrrac.org";
+            matchedResponse = "You can contact ReTRRAC Global at:\n• **London Global HQ**: 60 Cannon Street, London EC4N 6NP (Tel: +44 7552 237 997)\n• **Chennai Resource Center**: No 31, 3rd Floor, I Mugan Foundation, Nehru Street, Madipakkam, Chennai 600091 (Tel: +91 7709991797)\n• **Email**: ren@retrrac.org / info@retrrac.org";
           } else {
             matchedResponse = `Thank you for your question regarding regulatory compliance. ReTRRAC specializes in customized AML/KYC review, Firm-wide Risk Assessments (FWRA/PWRA), and RegTech onboarding systems across the UK, EU, UAE, and India.\n\nWould you like to explore our **5 Consulting Sectors**, run the **AI Risk Audit Scanner**, or enroll in our **CAFS™ Certification** via PayPal?`;
           }

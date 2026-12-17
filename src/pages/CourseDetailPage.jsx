@@ -28,11 +28,41 @@ import {
   PhoneCall
 } from 'lucide-react';
 import FloatingElements from '../components/common/FloatingElements';
+import CourseTestimonials from '../components/academy/CourseTestimonials';
 import PayPalCheckoutModal from '../components/payment/PayPalCheckoutModal';
 import { coursesCatalog, listedCourses, getCourseById } from '../data/coursesCatalog';
 import { useCurrency } from '../context/CurrencyContext';
 import { useCartWishlist } from '../context/CartWishlistContext';
 import { useAuth } from '../context/AuthContext';
+
+const OLD_BROCHURE_URL = 'https://retrrac.org/wp-content/uploads/2025/01/ReTRRAC-Brochure.pdf';
+
+// Photo with an initials fallback, so a missing photo never looks broken.
+function FacultyPhoto({ person }) {
+  const [failed, setFailed] = useState(false);
+  const initials = person.name
+    .replace(/\(.*?\)/g, '')
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0].toUpperCase())
+    .join('');
+  if (!person.image || failed) {
+    return (
+      <div className="w-24 h-24 rounded-2xl shrink-0 bg-gradient-to-br from-brand-100 to-brand-200 text-brand-800 flex items-center justify-center text-2xl font-black border-2 border-white shadow-md">
+        {initials}
+      </div>
+    );
+  }
+  return (
+    <img
+      src={person.image}
+      alt={person.name}
+      onError={() => setFailed(true)}
+      className="w-24 h-24 rounded-2xl object-cover shrink-0 shadow-md border-2 border-white"
+    />
+  );
+}
 
 export default function CourseDetailPage({ onOpenCopilot }) {
   const { courseId } = useParams();
@@ -96,9 +126,24 @@ export default function CourseDetailPage({ onOpenCopilot }) {
                 {course.cpdPoints} CPD Points Conferred
               </span>
               <span className="px-3 py-1 rounded-full bg-white text-slate-600 border border-slate-200 text-xs font-medium flex items-center">
-                <MapPin className="w-3 h-3 mr-1 text-accent-500" /> London Studio Broadcast
+                <MapPin className="w-3 h-3 mr-1 text-accent-500" /> {course.category === 'Corporate Training' ? course.studyMode : 'London Studio Broadcast'}
               </span>
             </div>
+
+            {/* Accreditation logos (files in public/logos – hidden if missing) */}
+            {course.logos && course.logos.length > 0 && (
+              <div className="flex flex-wrap items-center gap-3">
+                {course.logos.map((logo) => (
+                  <img
+                    key={logo.src}
+                    src={logo.src}
+                    alt={logo.alt}
+                    onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                    className="h-14 sm:h-16 w-auto object-contain bg-white rounded-xl p-1.5 border border-slate-200 shadow-sm"
+                  />
+                ))}
+              </div>
+            )}
 
             {/* Course Title */}
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.1]">
@@ -112,6 +157,7 @@ export default function CourseDetailPage({ onOpenCopilot }) {
 
             {/* Key Meta Strip */}
             <div className="pt-2 flex flex-wrap items-center gap-4 text-xs text-slate-600">
+              {course.rating && (<>
               <div className="flex items-center text-amber-500 space-x-1">
                 <div className="flex">
                   {[...Array(5)].map((_, i) => (
@@ -123,6 +169,7 @@ export default function CourseDetailPage({ onOpenCopilot }) {
               </div>
 
               <span>•</span>
+              </>)}
               <div className="flex items-center space-x-1">
                 <Clock className="w-3.5 h-3.5 text-brand-400" />
                 <span>Duration: <strong className="text-ink">{course.duration}</strong></span>
@@ -342,22 +389,24 @@ export default function CourseDetailPage({ onOpenCopilot }) {
                   Lead Faculty & Mentorship
                 </h2>
                 
-                <div className="p-6 rounded-3xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center gap-6">
-                  <img 
-                    src={course.leadInstructor.image} 
-                    alt={course.leadInstructor.name}
-                    className="w-24 h-24 rounded-2xl object-cover shadow-md border-2 border-white"
-                  />
-                  <div className="space-y-2">
-                    <div>
-                      <h3 className="text-lg font-black text-slate-900">{course.leadInstructor.name}</h3>
-                      <p className="text-xs font-semibold text-brand-700">{course.leadInstructor.role}</p>
-                      <p className="text-[11px] text-slate-500">{course.leadInstructor.credentials}</p>
+                <div className="space-y-4">
+                  {(course.faculty && course.faculty.length > 0 ? course.faculty : [course.leadInstructor]).map((person) => (
+                    <div key={person.name} className="p-6 rounded-3xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center gap-6">
+                      <FacultyPhoto person={person} />
+                      <div className="space-y-2">
+                        <div>
+                          <h3 className="text-lg font-black text-slate-900">{person.name}</h3>
+                          <p className="text-xs font-semibold text-brand-700">{person.role}</p>
+                          {person.credentials && (
+                            <p className="text-[11px] text-slate-500">{person.credentials}</p>
+                          )}
+                        </div>
+                        <p className="text-xs text-slate-600 leading-relaxed">
+                          {person.bio}
+                        </p>
+                      </div>
                     </div>
-                    <p className="text-xs text-slate-600 leading-relaxed">
-                      {course.leadInstructor.bio}
-                    </p>
-                  </div>
+                  ))}
                 </div>
               </div>
             )}
@@ -397,11 +446,18 @@ export default function CourseDetailPage({ onOpenCopilot }) {
                   </span>
                 </div>
 
-                <div className="text-3xl sm:text-4xl font-black text-slate-900 text-gradient">
-                  {formatAmount(course.priceGBP, course.priceINR)}
+                <div className="flex items-baseline flex-wrap gap-x-2">
+                  <span className="text-3xl sm:text-4xl font-black text-slate-900 text-gradient">
+                    {formatAmount(course.priceGBP, course.priceINR)}
+                  </span>
+                  {course.priceNote && (
+                    <span className="text-sm font-bold text-slate-600">{course.priceNote}</span>
+                  )}
                 </div>
                 <p className="text-[11px] text-slate-500">
-                  Includes UK CPD Assessment, Live Lectures & London Seal
+                  {course.category === 'Corporate Training'
+                    ? 'Includes live training, FWRA review & CPD certificate'
+                    : 'Includes UK CPD Assessment, Live Lectures & London Seal'}
                 </p>
               </div>
 
@@ -494,10 +550,10 @@ export default function CourseDetailPage({ onOpenCopilot }) {
                 </div>
               </div>
 
-              {/* Brochure Download Link */}
-              <div className="pt-2 border-t border-slate-100 text-center">
+              {/* Brochure & Enrolment Form Downloads */}
+              <div className="pt-2 border-t border-slate-100 flex flex-col items-center space-y-2">
                 <a
-                  href="https://retrrac.org/wp-content/uploads/2025/01/ReTRRAC-Brochure.pdf"
+                  href={course.brochure || OLD_BROCHURE_URL}
                   target="_blank"
                   rel="noreferrer"
                   className="text-xs font-bold text-brand-600 hover:text-brand-800 inline-flex items-center"
@@ -505,6 +561,17 @@ export default function CourseDetailPage({ onOpenCopilot }) {
                   <Download className="w-3.5 h-3.5 mr-1" />
                   <span>Download Complete Syllabus Brochure (PDF)</span>
                 </a>
+                {course.enrolmentForm && (
+                  <a
+                    href={course.enrolmentForm}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-xs font-bold text-brand-600 hover:text-brand-800 inline-flex items-center"
+                  >
+                    <FileText className="w-3.5 h-3.5 mr-1" />
+                    <span>Download {course.code} Enrolment Form (PDF)</span>
+                  </a>
+                )}
               </div>
 
               {/* Corporate Enquiry */}
@@ -522,6 +589,30 @@ export default function CourseDetailPage({ onOpenCopilot }) {
           </div>
 
         </div>
+
+        {/* MAJOR RECRUITERS (shown once recruiters are added in coursesCatalog.js) */}
+        {course.recruiters && course.recruiters.length > 0 && (
+          <div className="mt-20 pt-12 border-t border-slate-200">
+            <div className="text-center mb-8 space-y-1">
+              <h3 className="text-xl sm:text-2xl font-black text-slate-900">Major Recruiters</h3>
+              <p className="text-xs text-slate-500">Organisations hiring financial crime and compliance professionals</p>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+              {course.recruiters.map((r) => (
+                <div key={r.name} className="h-24 rounded-2xl bg-white border border-slate-200 flex items-center justify-center p-4 shadow-sm">
+                  {r.logo ? (
+                    <img src={r.logo} alt={r.name} title={r.name} className="max-h-14 max-w-full object-contain" />
+                  ) : (
+                    <span className="text-sm font-bold text-slate-700 text-center">{r.name}</span>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* STUDENT TESTIMONIALS (+ form for students to submit their own) */}
+        {course.showTestimonials && <CourseTestimonials course={course} />}
 
         {/* RELATED COURSES (Shop Recommendation Section) */}
         <div className="mt-20 pt-12 border-t border-slate-200">
@@ -570,8 +661,9 @@ export default function CourseDetailPage({ onOpenCopilot }) {
                   </div>
 
                   <div className="pt-2 border-t border-slate-100 flex items-center justify-between">
-                    <span className="font-black text-slate-900 text-sm text-gradient">
-                      {formatAmount(rel.priceGBP, rel.priceINR)}
+                    <span className="font-black text-slate-900 text-sm">
+                      <span className="text-gradient">{formatAmount(rel.priceGBP, rel.priceINR)}</span>
+                      {rel.priceNote && <span className="text-[10px] font-bold text-slate-500 ml-1">+ VAT</span>}
                     </span>
                     <Link
                       to={`/retrrac-academy/courses/${rel.id}`}

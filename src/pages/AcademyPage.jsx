@@ -159,6 +159,9 @@ export default function AcademyPage({ onOpenCopilot }) {
                       <span className="text-2xl font-black text-slate-900 text-gradient">
                         {formatAmount(prog.priceGBP, prog.priceINR)}
                       </span>
+                      {prog.priceNote && (
+                        <span className="text-[11px] font-bold text-slate-500 block">{prog.priceNote}</span>
+                      )}
                     </div>
 
                     <div className="text-right">

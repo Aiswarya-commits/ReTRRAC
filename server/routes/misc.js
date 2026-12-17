@@ -73,7 +73,7 @@ router.post('/ai/advisor', (req, res) => {
     'ReTRRAC specialises in AML/KYC reviews, Firm-wide Risk Assessments (FWRA/PWRA), CLM RegTech and CPD-accredited training. Ask me about MLR 2017, CDD vs EDD, or our CAFS™ certification.';
   if (/(price|fee|cost|paypal|pay)/.test(q)) {
     reply =
-      'CAFS™ tuition is £1,250 (₹1,25,000). Blackthrone™ is £850, CLM RegTech £650, FWRA Masterclass £550 and Crypto AML £750. UK and international candidates pay with PayPal or any debit/credit card; candidates in India pay in rupees with Cashfree (UPI, cards or net banking).';
+      'CAFS™ tuition is £1,250 (₹1,25,000). Corporate AML training for accountants, law firms, High Value Dealers and estate agencies is £250 + VAT per person. UK and international candidates pay with PayPal or any debit/credit card; candidates in India pay in rupees with Cashfree (UPI, cards or net banking).';
   } else if (/(contact|phone|office|email)/.test(q)) {
     reply = 'London HQ: 60 Cannon Street, London EC4N 6NP · +44 7552 237 997 · info@retrrac.org';
   } else if (/(team|leader|director|staff)/.test(q)) {

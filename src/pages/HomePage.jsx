@@ -148,7 +148,7 @@ export default function HomePage({ onOpenRiskScanner, onOpenCopilot }) {
                     <Globe2 className="w-4 h-4 text-brand-600" />
                     <span>India & UAE Hubs</span>
                   </div>
-                  <p className="text-xs text-slate-800 font-semibold">Pune, Kochi & Chennai Global Delivery Centres</p>
+                  <p className="text-xs text-slate-800 font-semibold">Chennai Global Delivery Centre</p>
                   <p className="text-[11px] text-slate-500">Dubai Regional Advisory Office</p>
                 </div>
               </div>

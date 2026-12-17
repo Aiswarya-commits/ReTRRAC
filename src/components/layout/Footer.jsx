@@ -91,7 +91,7 @@ export default function Footer({ onOpenRiskScanner }) {
               <div className="flex items-start space-x-2.5">
                 <MapPin className="w-4 h-4 text-brand-400 shrink-0 mt-0.5" />
                 <div>
-                  <strong className="text-white">Pune, Kochi & Chennai Delivery Centres:</strong> Maharashtra, Kerala & Tamil Nadu, India
+                  <strong className="text-white">Chennai Delivery Centre:</strong> Tamil Nadu, India
                 </div>
               </div>
               <div className="flex items-start space-x-2.5">

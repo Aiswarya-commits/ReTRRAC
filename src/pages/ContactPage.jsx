@@ -82,9 +82,9 @@ export default function ContactPage() {
           </div>
 
           <div 
-            onClick={() => setSelectedOffice('pune')}
+            onClick={() => setSelectedOffice('chennai')}
             className={`cursor-pointer p-7 rounded-3xl border transition-all ${
-              selectedOffice === 'pune'
+              selectedOffice === 'chennai'
                 ? 'bg-white border-brand-500 shadow-xl shadow-brand-500/10'
                 : 'bg-slate-50 border-slate-200'
             }`}
@@ -95,8 +95,12 @@ export default function ContactPage() {
               </span>
               <Globe2 className="w-5 h-5 text-accent-600" />
             </div>
-            <h3 className="text-lg font-bold text-ink">Pune - Global Resource Centre</h3>
-            <p className="text-xs text-slate-500 mt-1">Pune, India</p>
+            <h3 className="text-lg font-bold text-ink">Chennai - Global Resource Centre</h3>
+            <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+              {siteMeta.resourceCenter.addressLines.map((line) => (
+                <span key={line} className="block">{line}</span>
+              ))}
+            </p>
             <div className="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-600 space-y-1">
               <p>(+91) 7709991797 | 9043222911</p>
               <a href="mailto:info@retrrac.org" className="block text-brand-600 font-semibold hover:underline">info@retrrac.org</a>
@@ -137,7 +141,7 @@ export default function ContactPage() {
               <div>
                 <h2 className="text-2xl font-black text-ink">Let’s Talk To Us</h2>
                 <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-                  Our compliance consultants and directors are available for scheduled video calls or on-site visits in London, Pune, and Dubai.
+                  Our compliance consultants and directors are available for scheduled video calls or on-site visits in London, Chennai, and Dubai.
                 </p>
               </div>
 

@@ -19,9 +19,10 @@ export const siteMeta = {
     execEmail: "ren@retrrac.org"
   },
   resourceCenter: {
-    city: "Pune",
+    city: "Chennai",
     country: "India",
-    address: "Pune Global Resource Center, Maharashtra, India",
+    address: "No 31, 3rd Floor, I Mugan Foundation, Nehru Street, Madipakkam, Chennai 600091",
+    addressLines: ["No 31, 3rd Floor, I Mugan Foundation", "Nehru Street, Madipakkam", "Chennai 600091, Tamil Nadu, India"],
     phones: ["(+91) 7709991797", "(+91) 80890 07372", "(+91) 7758943485"],
     email: "info@retrrac.org"
   },
