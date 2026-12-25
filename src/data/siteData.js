@@ -1,6 +1,7 @@
 // Extended Data for Multi-page Navigation and Detailed Pages
 // Extracted and Structured from https://retrrac.org/ and official site layouts
 const REN = '/Ren.jpeg';
+const SARITA = '/Saritha.jpeg';
 const SARA = '/sara.jpg';
 const MAMOON = '/mamoon.webp';
 export const siteMeta = {
@@ -550,6 +551,18 @@ export const leadershipTeam = [
     extendedBio: "Ren is widely regarded for his composed leadership style, diplomatic acumen, and unwavering commitment to institutional excellence. He is adept at fostering cross-functional collaboration, guiding senior stakeholders through periods of transformation and maintaining a steady focus on governance with ethical growth. He is a strong advocate of purpose-driven leadership and institutional integrity, bringing a thoughtful, values-based approach to decision-making. In recent years, Ren has extended his expertise through his leadership at ReTRRAC Global, a specialist Global Compliance consultancy based in London. In this capacity, he continues to advise financial institutions at a senior level, offering insight on leadership, governance, and strategic resilience.",
     phone: "+44 7552237997 | +44 7380923453",
     email: "ren@retrrac.org / info@retrrac.org"
+  },
+  {
+    name: "Sarita Sitaraman",
+    fullName: "Sarita Sitaraman",
+    role: "Head of Delivery",
+    title: "Head of Delivery & Global Advisor – FinCrime",
+    image: SARITA,
+    credentials: "Law Graduate, Lean Six Sigma Black Belt, 15+ Years FCC Experience",
+    bio: "Sarita is Head of Delivery at ReTRRAC and is a subject matter expert and advisor to Heads and ReTRRAC Global on Financial Crime Compliance (FCC) and risk review process across Retail Training, Corporate Training, Skill Development Training Programs and Consulting Services. She provides advisory and transformation services and has played key roles on several complex and high-profile financial crime matters for clients that have been subject to Systematic AML Programme (SAMLP), Skilled Person (S166) reviews, Cease & Desist Orders and Monitorships. She is a Law graduate and a Lean Six Sigma Black Belt Certified.",
+    extendedBio: "Prior to joining ReTRRAC, she held FCC and risk assessment roles at UBS, Willis Towers Watson and Accenture where she was the Director of Financial Crime Compliance and Risk Review. She started her career at Accenture Consulting and has over 15 years of Financial Crime Risk and Compliance experience covering FCC laws and regulations, programme management, process improvement and systems implementation. Her FCC subject matter expertise includes Anti-Money Laundering; Customer Due Diligence/Enhanced Due Diligence; Counter Terrorist Financing; Economic and Trade Sanctions; Proliferation Financing; Anti-Corruption/Anti-Bribery; Tax Evasion; and Market Abuse. Her client coverage includes leading Retail, Private, Commercial and Investment banks; and Wealth, Asset and Investment Management firms.",
+    phone: "+44 7552237997 | +44 7380923453",
+    email: "info@retrrac.org"
   },
   {
     name: "Sarah Adenaike",

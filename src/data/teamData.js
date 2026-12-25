@@ -20,7 +20,7 @@ const GUR = '/Gurpreet.jpg';
 const ARUN = '/Arun.jpg';
 const PIC1 = '/pic1.jpg';
 const PIC2 = '/pic2.jpg';
-const [ren, sarah, ahmed] = leadershipTeam;
+const [ren, sarita, sarah, ahmed] = leadershipTeam;
 
 export const teamDepartments = [
   'All',
@@ -46,6 +46,21 @@ export const teamMembers = [
     phone: '+44 7552 237997',
     linkedin: 'https://www.linkedin.com/company/retrrac-global/',
     expertise: ['Governance & Strategy', 'Tier-1 Banking', 'Regulatory Transformation'],
+    featured: true
+  },
+  {
+    id: 'sarita-sitaraman',
+    name: sarita.fullName,
+    role: sarita.title,
+    department: 'Leadership',
+    location: 'Global',
+    image: sarita.image,
+    credentials: sarita.credentials,
+    bio: sarita.bio,
+    extendedBio: sarita.extendedBio,
+    email: 'info@retrrac.org',
+    linkedin: 'https://www.linkedin.com/company/retrrac-global/',
+    expertise: ['Financial Crime Compliance', 'Risk Review', 'Programme Delivery'],
     featured: true
   },
   {
@@ -160,4 +175,4 @@ export const teamMembers = [
   },
 ];
 
-export const featuredTeam = teamMembers.filter((m) => m.featured).slice(0, 3);
+export const featuredTeam = teamMembers.filter((m) => m.featured).slice(0, 4);

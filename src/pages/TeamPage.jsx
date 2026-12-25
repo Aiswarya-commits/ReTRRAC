@@ -99,7 +99,7 @@ export default function TeamPage() {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-20">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:w-[88%] lg:mx-auto mb-12">
             {visible.map((m) => (
               <TeamMemberCard key={m.id} member={m} onOpen={setSelected} />
             ))}

@@ -22,7 +22,7 @@ export default function TeamPreviewSection() {
         </h2>
 
         {/* All team members shown together (no scrolling) – click a photo for the full profile */}
-        <div className="max-w-7xl mx-auto px-4 flex flex-wrap justify-center gap-4 sm:gap-5">
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-12 w-[88%] mx-auto">
           {homeTeam.map((m) => (
             <button
               key={m.id}
